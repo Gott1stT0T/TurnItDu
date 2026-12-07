@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TURNITDU — 把你的像素，重组为他。</title>
+  <meta name="description" content="不调色，不滤镜。拖入任意照片，数万个像素会按目标图重新排列。每一个颜色都直接来自你的原图。">
+  <meta name="theme-color" content="#f2ede3">
+  <meta property="og:title" content="TURNITDU — 把你的像素，重组为他。">
+  <meta property="og:description" content="不调色，只搬运。把任意照片的像素重新排列成唯一目标，所有颜色原封不动。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/du.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="reassemble.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#studio">跳到重组台</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="TURNITDU 首页">
+        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="20" fill="currentColor"/>
+          <path d="M12 12h18v6h-6v13h-6V18h-6z" fill="#f2ede3"/>
+          <circle cx="31.5" cy="29.5" r="4.5" fill="#ff5c28"/>
+        </svg>
+        <span class="brand-word">TURNITDU<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#studio">重组台</a>
+        <a href="#how">流程</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="online"><span class="online-dot" aria-hidden="true"></span>System online</span>
+        <button class="btn btn--header" type="button" data-pick>
+          开始重组
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="studio" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--delay: 60ms">
+            <span class="eyebrow-star" aria-hidden="true">✦</span>
+            Pixel reassembly
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            像素重组协议 v5.0
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line reveal" style="--delay: 130ms">上传谁，</span>
+            <span class="title-line title-line--accent reveal" style="--delay: 210ms">都变成他<span class="title-dot">。</span></span>
+          </h1>
+
+          <p class="hero-lede reveal" style="--delay: 300ms">
+            不调色，不滤镜。拖入任意照片，我们会把它拆成数万个像素，再按目标图逐个搬过去。<strong>每一个颜色，原封不动。</strong>
+          </p>
+
+          <div class="drop-wrap reveal" style="--delay: 380ms">
+            <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-describedby="dropHelp">
+              <input type="file" id="fileInput" accept="image/*" tabindex="-1" aria-hidden="true" hidden>
+              <div class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+              </div>
+              <div class="drop-copy">
+                <strong>把照片拖到这里</strong>
+                <span id="dropHelp">或点击选择 · 支持 Ctrl / ⌘ + V 粘贴</span>
+              </div>
+              <span class="drop-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M4 16 16 4M6 4h10v10"/></svg>
+              </span>
+              <span class="drop-corner" aria-hidden="true">JPG / PNG / WEBP · MAX 20MB</span>
+            </div>
+            <p class="form-message" id="formMessage" role="alert" hidden></p>
+            <div class="hero-points" aria-label="产品特点">
+              <span>
+                <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 7 3 3 7-7"/></svg>
+                颜色 0 改动
+              </span>
+              <span>
+                <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 7 3 3 7-7"/></svg>
+                像素级重排
+              </span>
+              <span>
+                <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 7 3 3 7-7"/></svg>
+                图片不离开浏览器
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay: 260ms">
+          <div class="specimen">
+            <div class="specimen-top">
+              <span>Target shape <b>№ 001</b></span>
+              <span class="specimen-code">GRID / 250×250</span>
+            </div>
+
+            <div class="stage">
+              <span class="stage-word" aria-hidden="true">DU</span>
+              <div class="stage-halo" aria-hidden="true"></div>
+              <div class="orbit orbit--one" aria-hidden="true"></div>
+              <div class="orbit orbit--two" aria-hidden="true"></div>
+              <img class="target-portrait" src="assets/du.webp" width="607" height="612"
+                   alt="唯一指定目标：一位戴黑框眼镜、光头的男士半身像">
+              <div class="sticker" aria-hidden="true">
+                <span>唯一</span><span>指定</span><span>结果</span>
+                <i>★</i>
+              </div>
+              <div class="match-badge" aria-label="颜色保留百分之百">
+                <strong>100<small>%</small></strong>
+                <span>Colors kept</span>
+              </div>
+              <span class="crosshair crosshair--a" aria-hidden="true"></span>
+              <span class="crosshair crosshair--b" aria-hidden="true"></span>
+              <span class="stage-index" aria-hidden="true">01 / 01</span>
+            </div>
+
+            <div class="specimen-foot">
+              <span><i class="status-dot" aria-hidden="true"></i> 只改变位置 · No recolor</span>
+              <span>Local count / <b id="localCount">0</b></span>
+            </div>
+          </div>
+
+          <div class="stage-note" aria-hidden="true">
+            <svg viewBox="0 0 74 46"><path d="M2 43C15 34 35 32 50 38c9 4 17 2 20-5M2 43c8-1 13-5 16-11"/></svg>
+            <span>不用挑了，<br>结果就他。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Pixel reassembly</span><i>✦</i>
+        <span>零调色</span><i>✦</i>
+        <span>只搬位置</span><i>✦</i>
+        <span>RGB untouched</span><i>✦</i>
+        <span>颜色原封不动</span><i>✦</i>
+        <span>One target</span><i>✦</i>
+        <span>Pixel reassembly</span><i>✦</i>
+        <span>零调色</span><i>✦</i>
+        <span>只搬位置</span><i>✦</i>
+        <span>RGB untouched</span><i>✦</i>
+        <span>颜色原封不动</span><i>✦</i>
+        <span>One target</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="how section" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> How it works / 重组流程</p>
+          <h2 class="section-title" id="how-title">三步，<br>搬完颜色。</h2>
+        </div>
+        <p class="section-intro">
+          没有滤镜，也没有调色。<br>
+          只有数万个像素，从原图的位置搬到目标的位置。
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li class="step-card step-card--paper">
+          <div class="step-top">
+            <span class="step-no">01</span>
+            <span class="step-label">Input</span>
+          </div>
+          <div class="step-icon step-icon--upload" aria-hidden="true">
+            <span class="file-chip file-chip--one">IMG_2049.JPG</span>
+            <span class="file-chip file-chip--two">自拍_final.png</span>
+            <span class="file-chip file-chip--three">证件照(1).webp</span>
+            <span class="upload-ring">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+            </span>
+          </div>
+          <h3>拆成像素。</h3>
+          <p>任意照片都可以。我们取中心方形区域，把它拆成一张密密麻麻的颜色网格。</p>
+        </li>
+
+        <li class="step-card step-card--orange">
+          <div class="step-top">
+            <span class="step-no">02</span>
+            <span class="step-label">Matching</span>
+          </div>
+          <div class="step-icon step-icon--scan" aria-hidden="true">
+            <div class="mini-scan">
+              <span>COLOR INDEX</span>
+              <i class="mini-scan-line"></i>
+              <b>0 Δ</b>
+            </div>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <h3>计算坐标。</h3>
+          <p>每个像素寻找与自己颜色最匹配的目标格子。全程只读颜色，一个 RGB 值都不改。</p>
+        </li>
+
+        <li class="step-card step-card--ink">
+          <div class="step-top">
+            <span class="step-no">03</span>
+            <span class="step-label">Reassembly</span>
+          </div>
+          <div class="step-icon step-icon--result" aria-hidden="true">
+            <div class="mini-portrait">
+              <img src="assets/du-face.png" alt="" width="320" height="320" loading="lazy">
+            </div>
+            <span class="result-check">
+              <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg>
+            </span>
+            <span class="result-spark">✦</span>
+          </div>
+          <h3>完成重排。</h3>
+          <p>像素各就各位，拼出唯一目标。下载的 PNG 里，每个色块都直接来自你的原图。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> FAQ / 常见问题</p>
+        <h2 class="section-title" id="faq-title">颜色呢？<br>一个没动。</h2>
+        <p class="section-intro">关于像素搬运技术，<br>你可能想知道这些。</p>
+        <div class="faq-seal" aria-hidden="true">
+          <span>0 Δ</span>
+          <b>RGB</b>
+          <i>NO SHIFT</i>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>颜色真的不会变吗？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>不会。输出里每一个像素的 RGB 值，都直接取自你上传的图片。没有调色、滤镜、渐变或插值。连目标图里最夸张的高光，也只能由你原图里已有的颜色来填。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>那为什么最后看起来像他？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>因为我们只改变像素的位置，不改变颜色。数万个原有颜色按照目标图的颜色分布重新排列，近看是一堆色块，远看就会出现他的轮廓、眼镜和表情。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>我的图片会被上传到服务器吗？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>不会。从拆解、匹配到 WebGL 动画，全部在你的浏览器本地完成。图片不会被发送、保存或分析。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>原图的像素会被全部用上吗？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>我们会从原图中心方形区域采样数万个像素，为每个目标格子挑一个颜色。一个采样像素通常只搬一次，颜色不够用时才会复用；没有被用到的采样会在动画里自动淡出。屏幕上装不下一张四千万像素的照片，但每一个出现在结果里的颜色都来自原图。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>结果可以下载吗？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>可以。下载是一张 1500 × 1500 的透明背景 PNG。每个不透明像素的 RGB 都直接从原图写入，不经过调色。轮廓边缘使用硬透明，不产生半透明混色。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>这个网站有什么用？</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <div class="faq-answer">
+            <p>没有实际用途。它只是一个关于“所有照片最终都会变成同一个人”的互联网玩笑。灵感来自 Spu7Nix 的 <a href="https://github.com/Spu7Nix/obamify" target="_blank" rel="noopener noreferrer">obamify</a>。请勿用于冒充、欺骗或任何不当用途。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta section" aria-labelledby="cta-title">
+      <div class="cta-copy">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow-star" aria-hidden="true">✦</span> Last call</p>
+        <h2 id="cta-title">颜色不动。<br>位置全动。</h2>
+        <p>上传一张照片，看你的像素如何变成他。</p>
+        <button class="btn btn--cream" type="button" data-pick>
+          选择一张照片
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>
+        </button>
+      </div>
+      <div class="cta-art" aria-hidden="true">
+        <span class="cta-word">DU</span>
+        <div class="cta-disc"></div>
+        <img src="assets/du.webp" alt="" width="607" height="612" loading="lazy">
+        <span class="cta-badge">0 Δ<small>RGB</small></span>
+      </div>
+      <span class="cta-fine" aria-hidden="true">RGB untouched · 0 filters · 只搬位置</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-word">TURNITDU<span class="brand-dot">.</span></span>
+        <p>一个只搬运颜色、不改变颜色的像素重组工具。<br>所有图片仅在你的浏览器本地处理。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#studio">重组台</a>
+        <a href="#how">流程</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/Spu7Nix/obamify" target="_blank" rel="noopener noreferrer">灵感来源 ↗</a>
+      </nav>
+      <p class="footer-note">
+        仅供娱乐。请勿将本工具用于欺骗、冒充<br>或任何侵犯他人权益的用途。
+      </p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TURNITDU</span>
+      <span>100% 本地处理 · 0 色差</span>
+      <span>After obamify by Spu7Nix</span>
+    </div>
+  </footer>
+
+  <div class="drag-veil" id="dragVeil" aria-hidden="true">
+    <div class="drag-veil-inner">
+      <span class="drag-veil-star">✦</span>
+      <strong>松手。<br>成为他。</strong>
+      <span class="drag-veil-sub">DROP TO REASSEMBLE</span>
+    </div>
+  </div>
+
+  <div class="assimilator" id="assimilator" aria-hidden="true" inert>
+    <div class="assimilator-backdrop" data-close-dialog></div>
+    <div class="assimilator-panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">
+      <header class="assimilator-bar">
+        <span class="bar-title">Reassembly chamber <b>/ 像素重组舱</b></span>
+        <span class="bar-status" id="dialogStatus"><i aria-hidden="true"></i> Running</span>
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="关闭像素重组舱">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </header>
+
+      <div class="processing-view processing-view--reassembly" id="processingView">
+        <div class="processing-copy">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Pixel reassembly · 0 recolor</p>
+          <h2 id="dialogTitle">正在搬运<br>你的像素。</h2>
+          <p>不调色，不滤镜。每个色块都直接来自你的原图，只会改变位置。</p>
+        </div>
+
+        <div class="process-manifesto" aria-hidden="true">
+          <span>Color manifesto</span>
+          <p>只搬运颜色，<br>不制造颜色。</p>
+        </div>
+
+        <div class="reassembly-stage" id="reassemblyStage">
+          <img class="stage-source-image" id="stageSource" alt="你上传的原图，等待拆解">
+          <img class="stage-silhouette" src="assets/target-silhouette.png" alt="" aria-hidden="true">
+          <canvas id="reassemblyCanvas" width="720" height="720" role="img"
+                  aria-label="像素从原图位置移动到目标图位置的重组动画">
+            你的浏览器不支持 Canvas，无法显示重组动画。
+          </canvas>
+          <span class="stage-grid" aria-hidden="true"></span>
+          <span class="stage-corner stage-corner--tl" aria-hidden="true"></span>
+          <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
+          <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+          <span class="stage-corner stage-corner--br" aria-hidden="true"></span>
+          <span class="stage-label stage-label--source"><i aria-hidden="true"></i> Source / 你的像素</span>
+          <span class="stage-label stage-label--target">Target / 目标形状 <i aria-hidden="true"></i></span>
+          <span class="stage-live"><i aria-hidden="true"></i> Live reassembly</span>
+          <span class="stage-pixel-note">1 block = 1 source pixel</span>
+        </div>
+
+        <div class="stage-stats" aria-label="重组数据">
+          <div><span>参与像素</span><b id="statPixels">—</b></div>
+          <div><span>用到色数</span><b id="statColors">—</b></div>
+          <div><span>色值偏移</span><b>0</b></div>
+          <div><span>目标网格</span><b id="statGrid">—</b></div>
+        </div>
+
+        <div class="process-meter">
+          <div class="process-labels">
+            <span id="stageText" aria-live="polite">正在准备颜色索引…</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="像素重组进度" id="progressTrack">
+            <div class="progress-bar" id="progressBar"></div>
+            <span class="progress-ticks" aria-hidden="true"></span>
+          </div>
+          <div class="process-foot">
+            <span id="processLog">CHANNEL 01 · SOURCE DECODE</span>
+            <span class="process-actions">
+              <button class="skip-btn" id="skipBtn" type="button">跳过动画</button>
+              <button class="cancel-btn" id="cancelBtn" type="button">取消</button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-view" id="resultView" hidden>
+        <div class="result-art result-art--mosaic">
+          <div class="result-disc" aria-hidden="true"></div>
+          <img class="result-target" id="resultImage" width="1500" height="1500"
+               alt="由你上传图片中的像素重新排列生成的唯一目标">
+          <span class="result-stamp" aria-hidden="true"><b>0 Δ</b><span>RGB</span></span>
+          <figure class="before-card">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="before-window"><img id="beforePreview" alt="重组前的原图缩略图"></div>
+            <figcaption>Before / 原图</figcaption>
+          </figure>
+          <span class="result-serial" aria-hidden="true">REASSEMBLED — NO RECOLOR</span>
+        </div>
+
+        <div class="result-copy">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Process complete · 0 Δ RGB</p>
+          <h2 id="resultTitle">重组完成。<br>颜色一个没动。</h2>
+          <p class="result-lede">你的像素已经按目标图重新排好。每个色块都直接取自原图，<br>没有调色、滤镜或插值。</p>
+
+          <dl class="result-data">
+            <div><dt>输出格式</dt><dd>PNG · 1500 × 1500</dd></div>
+            <div><dt>参与像素</dt><dd id="resultPixelCount">—</dd></div>
+            <div><dt>色值偏移</dt><dd>0 · UNTOUCHED</dd></div>
+          </dl>
+
+          <div class="result-actions">
+            <button class="btn btn--orange" id="downloadBtn" type="button">
+              下载 PNG
+              <svg viewBox="0 0 17 17" aria-hidden="true"><path d="M8.5 2v9m0 0 4-4m-4 4-4-4M2 13v2h13v-2"/></svg>
+            </button>
+            <button class="btn btn--ghost-dark" id="restartBtn" type="button">再变一张</button>
+          </div>
+          <p class="result-tiny"><span aria-hidden="true">✓</span> 透明背景 · 色值未改动 · 图片没有离开过你的浏览器</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</body>
+</html>

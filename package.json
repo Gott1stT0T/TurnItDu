@@ -1,0 +1,11 @@
+{
+  "name": "turnitdu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small, over-engineered joke: upload any photo, become him.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

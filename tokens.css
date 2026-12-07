@@ -1,0 +1,129 @@
+/* 取值来自 tokens.json。
+   颜色和长度是已校准的值;三色条、估计值、字体栈单独分组并标来源。pending 里的项目没有值,这里没有。
+   长度是"1080 高度下的像素",直接当网页 px 用;窗口更小时按比例缩放(见 tokens.json 的 convention)。
+   字高是视觉高度,不是 CSS 字号,换算未验证。字体只写名字,不含字体文件。 */
+:root {
+  --design-height: 1080px; /* 约定 */
+
+  /* 颜色 */
+  --color-panel-light: #eeecec; /* 样本 8 */
+  --color-footer-gray: #dcdada; /* 样本 5 */
+  --color-bar-mid-dark: #444444; /* 样本 8 */
+  --color-text-on-light: #393939; /* 样本 10 */
+  --color-text-on-dark: #ffffff; /* 样本 14 */
+  --color-accent-yellow: #ffef01; /* 样本 10 */
+
+  /* 长度 */
+  --length-button-primary-height: 55.5px; /* 样本 7 */
+
+  /* 三色标记颜色(只用于三色标记;柔和组和纯色组并存,各自样本少,把握低) */
+  --color-tricolor-cyan: #00d0fd; /* 游戏内,弹窗横带和地图左缘,样本 8 */
+  --color-tricolor-magenta: #f954fd; /* 游戏内,弹窗横带和地图左缘,样本 8 */
+  --color-tricolor-yellow: #fffd1f; /* 游戏内,弹窗横带,样本 7 */
+  --color-tricolor-pure-cyan: #00fcfc; /* 游戏内,主菜单区域名下,样本 3 */
+  --color-tricolor-pure-magenta: #fe00fc; /* 游戏内,主菜单区域名下,样本 3 */
+  --color-tricolor-pure-yellow: #fffd00; /* 游戏内,主菜单区域名下,样本 3 */
+  --color-tricolor-mint-site: #84f9ab; /* 官网,样本 2 */
+
+  /* 估计值:圆角是目测;字高是视觉高度,不是字号,换算未验证 */
+  --length-text-body-ink-height: 18.3px; /* 估计,样本 23 */
+  --length-text-heading-ink-height: 20.3px; /* 估计,样本 13 */
+  --length-text-label-ink-height: 13.5px; /* 估计,样本 7 */
+  --tri-thickness-min-est: 2px; /* 估计,形态 (a)(b),样本 10 */
+  --tri-thickness-max-est: 2.7px; /* 估计,形态 (a)(b),样本 10 */
+  --tri-length-min-est: 92px; /* 估计,形态 (b),样本 3 */
+  --tri-length-max-est: 266px; /* 估计,形态 (a),样本 7 */
+  --edge-band-est: 2.7px; /* 估计,面板外侧暗带,样本 1 */
+  --color-surface-bright-est: #f6f4f4; /* 估计,样本 5,来自 5 张图中的最亮表面 */
+  --cmp-line-inner-est: 1px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-line-light-est: #b0afaf; /* 估计,样本 未测量,C 版取值 */
+  --cmp-line-dark-est: #5f5f5e; /* 估计,样本 未测量,C 版取值 */
+  --cmp-muted-light-est: #666666; /* 估计,样本 未测量,C 版取值 */
+  --cmp-muted-dark-est: #c4c4c3; /* 估计,样本 未测量,C 版取值 */
+  --cmp-ornament-est: #707070; /* 估计,样本 未测量,C 版取值 */
+  --cmp-field-line-est: #6a6a69; /* 估计,样本 1 张图(069) */
+  --cmp-dots-color-est: #8b8a8a; /* 估计,样本 未测量,C 版取值 */
+  --cmp-dots-pitch-est: 8px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-edge-band-color-est: rgba(23,23,24,.1); /* 估计,样本 未测量,C 版取值 */
+  --cmp-shadow-soft-est: 0 3px 8px rgba(0,0,0,.18); /* 估计,样本 未测量,C 版取值 */
+  --cmp-shadow-button-est: 0 5px 9px rgba(0,0,0,.22); /* 估计,样本 未测量,C 版取值 */
+  --cmp-shadow-tag-est: 0 2px 5px rgba(0,0,0,.22); /* 估计,样本 未测量,C 版取值 */
+  --cmp-shadow-tag-light-est: 0 2px 5px rgba(0,0,0,.2); /* 估计,样本 未测量,C 版取值 */
+  --cmp-ring-w-est: 1.5px; /* 估计,样本 未测量,第二版取值 */
+  --cmp-ring-gap-est: 2px; /* 估计,样本 未测量,第二版取值 */
+  --cmp-line-width-est: 1.4px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-dot-est: 4px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-ybar-w-est: 4px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-notch-est: 8px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-button-secondary-height-est: 40px; /* 估计,样本 1 张图(111) */
+  --cmp-input-height-est: 45px; /* 估计,样本 未测量,C 版取值 */
+  --cmp-row-height-est: 52px; /* 估计,样本 未测量,C 版取值 */
+  --lay-space-1-est: 4px; /* 估计,样本 未测量,估计 */
+  --lay-space-2-est: 6px; /* 估计,样本 证,103、104 行间隙 6.1–6.8 */
+  --lay-space-3-est: 10px; /* 估计,样本 证,8 个读数 5.4–16.9,中位 10.1 */
+  --lay-space-4-est: 14px; /* 估计,样本 证,062 为 13.5、079 为 14.2 */
+  --lay-space-5-est: 18px; /* 估计,样本 推算,按钮 (82−30)÷2 换算为 17.6 */
+  --lay-space-6-est: 24px; /* 估计,样本 1 个相近读数(103 右留白 23) */
+  --lay-space-7-est: 32px; /* 估计,样本 未测量,估计 */
+  --lay-space-8-est: 40px; /* 估计,样本 证,103、104 为 40.6、41.9 */
+  --lay-page-gutter-mobile-est: 16px; /* 估计,样本 未测量,估计 */
+  --lay-leading-tight-est: 1.3; /* 估计,样本 未测量,估计 */
+  --lay-leading-ui-est: 1.5; /* 估计,样本 未测量,估计 */
+  --lay-leading-read-est: 1.75; /* 估计,样本 未测量,估计 */
+  --type-micro-est: 9px; /* 估计,样本 D15 视觉字高 5.4–9.5,换算未验证 */
+  --type-label-est: 15px; /* 估计,样本 视觉字高中位 13.5,换算未验证 */
+  --type-body-est: 20px; /* 估计,样本 视觉字高中位 18.3,换算未验证 */
+  --type-heading-est: 22px; /* 估计,样本 视觉字高中位 20.3,换算未验证 */
+  --type-title-est: 28px; /* 估计,样本 视觉字高 25.4,换算未验证 */
+  --type-title-lg-est: 36px; /* 估计,样本 视觉字高 33.1,换算未验证 */
+  --type-number-est: 36px; /* 估计,样本 视觉字高中位 33.1,换算未验证 */
+  --type-number-lg-est: 64px; /* 估计,样本 视觉字高 59.0,换算未验证 */
+  --cmp-stripe-pitch-min-est: 2.7px; /* 估计,样本 证,D03 线距 4 原始像素换算 */
+  --cmp-stripe-pitch-max-est: 4px; /* 估计,样本 证,D03 线距 6 原始像素换算 */
+  --cmp-stripe-pitch-est: 3.4px; /* 估计,样本 取 2.7–4 的中间值 */
+  --cmp-stripe-line-est: 1px; /* 估计,样本 未测量,估计 */
+  --cmp-stripe-light-est: rgba(57,57,57,.28); /* 估计,样本 未测量,估计 */
+  --cmp-stripe-dark-est: rgba(255,255,255,.22); /* 估计,样本 未测量,估计 */
+  --cmp-stripe-band-est: 14px; /* 估计,样本 D03 带宽 13.5–135,取下限附近 */
+  --cmp-contour-opacity-est: 0.22; /* 估计,样本 未测量,估计 */
+  --cmp-button-small-height-est: 32px; /* 估计,样本 未测量,估计 */
+  --cmp-option-row-height-est: 68px; /* 估计,样本 证,103、104 为 68.3–68.4 */
+  --cmp-dialog-width-est: 520px; /* 估计,样本 未测量,估计 */
+  --cmp-dialog-footer-est: 68px; /* 估计,样本 证,160 为 67.6、174 约 70 */
+  --cmp-scrim-est: rgba(10,10,11,.68); /* 估计,样本 未测量,估计 */
+  --state-hover-overlay-est: rgba(0,0,0,.06); /* 估计,样本 未测量,估计 */
+  --state-press-overlay-est: rgba(0,0,0,.13); /* 估计,样本 未测量,估计 */
+  --state-focus-width-est: 2px; /* 估计,样本 未测量,估计 */
+  --state-focus-offset-est: 2px; /* 估计,样本 未测量,估计 */
+  --state-disabled-line-est: #777777; /* 估计,样本 未测量,估计 */
+  --state-disabled-text-est: #777777; /* 估计,样本 未测量,估计 */
+  --state-busy-opacity-est: 0.72; /* 估计,样本 未测量,估计 */
+  --state-error-est: #ad2b0b; /* 估计,样本 未测量,估计 */
+  --motion-dur-press-est: 120ms; /* 估计,样本 未测量;旧版约 0.1s,放慢约 15% */
+  --motion-dur-respond-est: 160ms; /* 估计,样本 未测量;旧版 0.1–0.15s,放慢约 15% */
+  --motion-dur-small-est: 240ms; /* 估计,样本 未测量;旧版约 0.2s,放慢约 15% */
+  --motion-dur-enter-est: 320ms; /* 估计,样本 未测量;旧版约 0.28s,放慢约 15% */
+  --motion-dur-exit-est: 210ms; /* 估计,样本 未测量;进入的约 65% */
+  --motion-dur-scrim-in-est: 230ms; /* 估计,样本 未测量;旧版约 0.2s,放慢约 15% */
+  --motion-dur-scrim-out-est: 150ms; /* 估计,样本 未测量;进入的约 65% */
+  --motion-dur-sheet-in-est: 420ms; /* 估计,样本 未测量;旧版约 0.36s,放慢约 15% */
+  --motion-dur-sheet-out-est: 280ms; /* 估计,样本 未测量;进入的约 67% */
+  --motion-dur-list-in-est: 360ms; /* 估计,样本 未测量;旧版约 0.32s,放慢约 15% */
+  --motion-stagger-est: 45ms; /* 估计,样本 未测量;旧版约 0.04s,放慢约 15% */
+  --motion-dur-stage-est: 700ms; /* 估计,样本 未测量;旧版约 0.6s,放慢约 15% */
+  --motion-toast-hold-est: 2300ms; /* 估计,样本 未测量;旧版约 2s,放慢约 15% */
+  --motion-shift-est: 8px; /* 估计,样本 未测量,估计 */
+  --motion-ease-enter-est: cubic-bezier(0.22, 0.8, 0.32, 1); /* 估计,样本 未测量,本项目自定 */
+  --motion-ease-exit-est: cubic-bezier(0.5, 0, 0.8, 0.3); /* 估计,样本 未测量,本项目自定 */
+  --radius-panel-est: 3px; /* 估计,样本 13 */
+  --length-radius-panel-min: 2px; /* 估计,样本 13 */
+  --length-radius-panel-max: 3.4px; /* 估计,样本 13 */
+
+  /* 字体栈 [三] 第三方报告,未独立核实;只写字体名 */
+  --font-cn: "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-cn-display: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-latin-display: "Archivo","Montserrat",sans-serif;  /* 代替 Novecento Sans Wide */
+  --font-latin-geometric: "Outfit","Urbanist",sans-serif;  /* 代替 Gilroy */
+  --font-tech: "Space Grotesk", sans-serif;
+  --font-number: "Bebas Neue", sans-serif;
+}

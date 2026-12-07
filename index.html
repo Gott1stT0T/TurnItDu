@@ -56,10 +56,10 @@
         <p class="ef-eyebrow ef-eyebrow--dark intro intro-wipe" style="--d:1">Pixel Reassembly // Protocol 5.0</p>
         <h1 class="hero-title" id="hero-title">
           <span class="line"><span class="intro intro-line" style="--d:2">上传谁,</span></span>
-          <span class="line"><span class="intro intro-line" style="--d:3">都变成他<i class="title-dot" aria-hidden="true"></i></span></span>
+          <span class="line"><span class="intro intro-line" style="--d:3">都变成嘟<i class="title-dot" aria-hidden="true"></i></span></span>
         </h1>
         <div class="tri-b intro intro-tri" style="--d:5" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p class="hero-lede intro intro-rise" style="--d:6">不调色,不滤镜。拖入任意照片,它会被拆成数万个像素,再按目标图逐个搬过去。<strong>每一个颜色,原封不动。</strong></p>
+        <p class="hero-lede intro intro-rise" style="--d:6">拖入任意照片,它会被拆成数万个像素,再按目标图逐个搬过去。<strong>所有人其实都是嘟嘟。</strong></p>
 
         <div class="drop intro intro-rise" style="--d:7" id="dropZone">
           <input type="file" id="fileInput" accept="image/*" tabindex="-1" aria-hidden="true" hidden>
@@ -115,8 +115,8 @@
     <div class="wrap">
       <header class="sec-head" data-reveal>
         <p class="sec-no"><b>01</b> / PROCESS</p>
-        <h2 class="sec-title" id="how-title"><span class="mask"><span>三步,搬完颜色。</span></span></h2>
-        <p class="sec-intro">没有滤镜,也没有调色。只有数万个像素,从原图的位置搬到目标的位置。</p>
+        <h2 class="sec-title" id="how-title"><span class="mask"><span>三步,完成重组。</span></span></h2>
+        <p class="sec-intro">所有人都是嘟嘟，从原子层面上来说。因此将照片投入，打碎成像素，重组为嘟嘟。</p>
       </header>
 
       <ol class="pipeline" data-reveal>
@@ -148,7 +148,7 @@
             <span class="index-read">Δ <b>0</b></span>
           </div>
           <h3 class="stage-title">计算坐标。</h3>
-          <p class="stage-text">每个目标格子按颜色分桶找到最接近的源像素。全程只读颜色,一个 RGB 值都不改。</p>
+          <p class="stage-text">每个目标格子按颜色分桶找到最接近的源像素。重组成为嘟嘟。</p>
           <dl class="stage-data">
             <div><dt>颜色分桶</dt><dd><b data-countup="4">4</b>-BIT</dd></div>
             <div><dt>每格候选</dt><dd><b data-countup="12">12</b> 桶</dd></div>
@@ -194,12 +194,12 @@
 
       <div class="faq-list" data-reveal>
         <details class="faq-row" open>
-          <summary><span class="faq-no">Q.01</span><span class="faq-q">颜色真的不会变吗?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
+          <summary><span class="faq-no">Q.01</span><span class="faq-q">图片真的还是原本的图片吗?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
           <div class="faq-a"><p>不会。输出里每一个像素的 RGB 值,都直接取自你上传的图片。没有调色、滤镜、渐变或插值。目标图里最亮的高光,也只能由你原图里已有的颜色来填。</p></div>
         </details>
         <details class="faq-row">
-          <summary><span class="faq-no">Q.02</span><span class="faq-q">那为什么最后看起来像他?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
-          <div class="faq-a"><p>因为只改变像素的位置,不改变颜色。数万个原有颜色按目标图的颜色分布重新排列,近看是一堆色块,远看就出现他的轮廓、眼镜和表情。</p></div>
+          <summary><span class="faq-no">Q.02</span><span class="faq-q">那为什么最后变成嘟嘟了?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
+          <div class="faq-a"><p>改变了像素的位置,数万个原有颜色按目标图的颜色分布重新排列,近看是一堆色块,远看就出现他的轮廓、眼镜和表情。</p></div>
         </details>
         <details class="faq-row">
           <summary><span class="faq-no">Q.03</span><span class="faq-q">我的图片会被上传到服务器吗?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
@@ -215,7 +215,7 @@
         </details>
         <details class="faq-row">
           <summary><span class="faq-no">Q.06</span><span class="faq-q">这个网站有什么用?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></span></summary>
-          <div class="faq-a"><p>没有实际用途,只是一个"所有照片最后都变成同一个人"的玩笑。灵感来自 Spu7Nix 的 <a href="https://github.com/Spu7Nix/obamify" target="_blank" rel="noopener noreferrer">obamify</a>。请勿用于冒充、欺骗或侵犯他人权益。</p></div>
+          <div class="faq-a"><p>没有实际用途,只是想告诉你，所有人其实都是嘟嘟。技术灵感来自 Spu7Nix 的 <a href="https://github.com/Spu7Nix/obamify" target="_blank" rel="noopener noreferrer">obamify</a>。请勿用于冒充、欺骗或侵犯他人权益。</p></div>
         </details>
       </div>
     </div>
@@ -226,8 +226,8 @@
     <div class="wrap cta-grid">
       <div class="cta-copy" data-reveal>
         <p class="sec-no sec-no--dark"><b>03</b> / START</p>
-        <h2 class="cta-title" id="cta-title"><span class="mask"><span>颜色不动。</span></span><span class="mask"><span>位置全动。</span></span></h2>
-        <p class="cta-lede">上传一张照片,看你的像素怎么变成他。</p>
+        <h2 class="cta-title" id="cta-title"><span class="mask"><span>全是嘟嘟。</span></span><span class="mask"><span>打散重组。</span></span></h2>
+        <p class="cta-lede">上传一张照片,明白为什么你是一个嘟嘟。</p>
         <div class="cta-actions">
           <button class="ef-btn" type="button" data-pick><span class="ef-btn-line" aria-hidden="true"></span>选择一张照片<span class="ef-btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 4l6 6-6 6"/></svg></span></button>
           <a class="ef-btn ef-btn--secondary" href="#how"><span class="ef-btn-line" aria-hidden="true"></span>先看流程</a>
